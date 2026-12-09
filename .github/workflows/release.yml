@@ -1,0 +1,85 @@
+name: Release packages (macOS, Linux, Windows)
+
+# Push a tag like v1.3.0 (or run by hand with a tag) to build one download per platform,
+# check that the macOS package unpacks and installs on a Mac, and attach all of them to the GitHub release.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to (re)build packages for, e.g. v1.3.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.t.outputs.tag }}
+    steps:
+      - id: t
+        run: echo "tag=${{ github.event.inputs.tag || github.ref_name }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.t.outputs.tag }}
+      - name: Build packages
+        env:
+          TAG: ${{ steps.t.outputs.tag }}
+        run: |
+          set -eu
+          N="job-agent-$TAG"
+          mkdir -p dist stage
+          # git archive = exactly the tracked files, with their executable bits
+          git archive --format=tar --prefix="$N/" HEAD | tar -x -C stage
+          (cd stage && zip -qrX "../dist/$N-macos.zip" "$N")          # Info-ZIP keeps the Unix modes
+          tar -czf "dist/$N-linux.tar.gz" -C stage "$N"
+          rm "stage/$N/setup-macos.command"
+          (cd stage && zip -qrX "../dist/$N-windows.zip" "$N")
+          (cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: dist/
+
+  check-macos:
+    needs: build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Unpack like Finder and install
+        env:
+          N: job-agent-${{ needs.build.outputs.tag }}
+        run: |
+          set -eu
+          ditto -x -k "$N-macos.zip" .          # the same unpacker as Finder's Archive Utility
+          cd "$N"
+          test -x setup-macos.command && test -x setup.sh
+          head -1 setup-macos.command | grep -q '^#!/bin/sh'
+          ./setup.sh --only install
+          venv/bin/python -c "import config, main, assist, review_server, tailor.pipeline; print('imports ok')"
+
+  publish:
+    needs: [build, check-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: dist
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          set -eu
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Job Agent $TAG" --generate-notes
+          gh release upload "$TAG" dist/* --clobber

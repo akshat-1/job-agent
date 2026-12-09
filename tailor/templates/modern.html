@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>{{ contact.name }} — Resume</title>
+<style>
+  @page { size: A4; margin: 12mm 14mm 11mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif; font-size: 9.8pt; line-height: 1.32; color: #222; margin: 0; }
+  a { color: #1f4e79; text-decoration: none; }
+  header { margin-bottom: 2pt; border-bottom: 2pt solid #1f4e79; padding-bottom: 4pt; }
+  h1 { font-size: 21pt; color: #1f4e79; margin: 0; font-weight: 700; }
+  .contact { font-size: 9pt; color: #444; margin-top: 2pt; }
+  .headline { font-weight: 600; margin-top: 3pt; color: #333; }
+  h2 { font-size: 10.5pt; color: #1f4e79; text-transform: uppercase; margin: 8pt 0 3pt;
+       border-bottom: 0.6pt solid #b7c7d9; padding-bottom: 1pt; }
+  .entry { margin-bottom: 3.5pt; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; gap: 8pt; }
+  .when { white-space: nowrap; color: #555; font-size: 9pt; }
+  .sub { font-size: 9pt; color: #444; }
+  ul { margin: 1pt 0 0; padding-left: 12pt; }
+  li { margin: 0.6pt 0; }
+  .skills { margin: 1.2pt 0; }
+  .summary { margin: 0; }
+</style></head>
+<body>
+{% include "_body.html" %}
+</body></html>

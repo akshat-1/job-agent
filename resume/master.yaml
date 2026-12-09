@@ -1,0 +1,132 @@
+# ============================================================================
+# MASTER RESUME — the ONLY source of facts for tailored resumes. Replace this fictional example with yours.
+#
+# Tailoring may select, reorder and rephrase these bullets, but:
+#   * every skill a bullet mentions must be in its `skills:` tags (or the skills section),
+#   * every number stays exactly as written here (the truth guard rejects anything new).
+# Bullets sharing a `group` are alternative wordings of the same point: at most one is used per resume
+# (the best match for the job; a shorter one is swapped in when the page is full). `overlaps` lists groups
+# that say the same thing, so they are never used together.
+# ============================================================================
+
+contact:
+  name: Jordan Example
+  roll: ""                       # optional (shown in the table template header)
+  email: jordan.example@example.com
+  alt_email: ""
+  phone: ""                      # filled at render time from the CANDIDATE_PHONE secret
+  location: Bengaluru, India
+  github: https://github.com/your-handle
+  linkedin: https://www.linkedin.com/in/your-handle
+  portfolio: ""
+
+# LOCKED block for the `table` template: reproduced exactly, never tailored.
+education_fixed:
+  header: "Jordan Example | EXAMPLE INSTITUTE OF TECHNOLOGY"
+  rows:
+    - {program: "B.Tech. (Computer Science)", institute: "Example Institute of Technology", score: "8.5", year: "2027"}
+    - {program: "STD XII", institute: "State Board", score: "92%", year: "2023"}
+    - {program: "STD X", institute: "C.B.S.E.", score: "94%", year: "2021"}
+  notes:
+    - "Secured a rank in the top 2% of a national engineering entrance examination."
+
+education:
+  - id: edu_ug
+    degree: B.Tech. in Computer Science and Engineering
+    short: B.Tech. Computer Science
+    school: Example Institute of Technology
+    score: "CGPA 8.5/10"
+    year: "2027"
+
+achievements:
+  - id: ach_rank
+    text: Ranked in the top 2% of a national engineering entrance examination.
+    skills: []
+  - id: ach_hack
+    text: Won 1st place among 120 teams at a 36-hour university hackathon.
+    skills: [problem solving, teamwork]
+
+# Optional: thesis / major research project. Heading shown on the resume:
+research_heading: Final-Year Project
+research:
+  - id: thesis
+    title: Retrieval-Augmented Q&A for Course Notes
+    org: Final-year project
+    bullets:
+      - id: th_model
+        group: model
+        text: Built a retrieval-augmented question-answering system over 2,000 pages of course notes using sentence embeddings and a vector index, answering 87% of 300 test questions correctly.
+        skills: [rag, llms, nlp, python, machine learning, vector databases]
+      - id: th_model_s
+        group: model
+        text: Built a RAG question-answering system over 2,000 pages of notes, answering 87% of 300 test questions correctly.
+        skills: [rag, llms, nlp, python]
+      - id: th_eval
+        group: eval
+        text: Designed an evaluation harness with 300 labelled questions and automatic regression checks run on every commit.
+        skills: [model evaluation, testing, ci/cd, python]
+
+experience:
+  - id: exp_intern
+    title: Software Engineering Intern
+    org: Example Corp
+    dates: May 2026 – Jul 2026
+    bullets:
+      - id: ex1
+        text: Built a REST API in Python and Flask serving 50,000 requests per day for an internal reporting tool.
+        skills: [python, flask, rest apis, backend development]
+      - id: ex2
+        text: Containerised 3 services with Docker and added GitHub Actions pipelines that cut release time by 30%.
+        skills: [docker, github actions, ci/cd, devops]
+      - id: ex3
+        text: Wrote SQL queries and indexes that reduced report generation time from 40 s to 6 s.
+        skills: [sql, performance optimization, databases]
+
+projects:
+  - id: prj_vision
+    name: Plant Disease Classifier
+    link: https://github.com/your-handle/plant-disease
+    bullets:
+      - id: pv1
+        text: Trained a CNN in PyTorch on 10,000 leaf images, reaching 94% test accuracy across 8 disease classes.
+        skills: [pytorch, cnn, deep learning, computer vision, machine learning, python]
+      - id: pv2
+        text: Deployed the model behind a Streamlit app with OpenCV preprocessing for live camera input.
+        skills: [streamlit, opencv, computer vision, model deployment]
+  - id: prj_cli
+    name: Expense Tracker CLI
+    link: https://github.com/your-handle/expenses
+    bullets:
+      - id: pc1
+        text: Built a cross-platform command-line expense tracker in C++ with SQLite storage and unit tests.
+        skills: [c++, sql, cli, testing]
+      - id: pc2
+        text: Added CSV import/export and monthly summaries used by 40+ classmates.
+        skills: [c++, data processing]
+
+leadership:
+  - id: lead_club
+    title: Coordinator, Coding Club
+    org: Example Institute of Technology
+    dates: Jul 2024 – Apr 2025
+    bullets:
+      - id: lc1
+        text: Organised 12 weekly coding contests for 200+ students.
+        skills: [leadership, event management, competitive programming]
+      - id: lc2
+        text: Mentored 15 juniors in data structures and algorithms.
+        skills: [mentoring, data structures, algorithms]
+
+coursework:
+  - Data Structures and Algorithms
+  - Operating Systems
+  - Database Systems
+  - Machine Learning
+  - Computer Networks
+
+# Skills section (groups may be reordered by tailoring). Only list what you can defend in an interview.
+skills:
+  Programming Languages: [Python, C++, SQL]
+  AI & Machine Learning: [PyTorch, Scikit-learn, Computer Vision, LLMs, RAG]
+  Tools & DevOps: [Docker, GitHub Actions, Git, Linux]
+  Frameworks: [Flask, Streamlit, OpenCV, NumPy, Pandas]

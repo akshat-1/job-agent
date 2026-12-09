@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>{{ contact.name }} — Resume</title>
+<style>
+  @page { size: A4; margin: 9mm 10mm 9mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, "Liberation Sans", sans-serif; font-size: 9.3pt; line-height: 1.25; color: #000; margin: 0; }
+  a { color: #0645ad; text-decoration: none; }
+  header { margin-bottom: 3pt; }
+  h1 { font-size: 13pt; margin: 0; font-weight: 700; white-space: nowrap; }
+  .contact { font-size: 9pt; font-weight: 600; }
+  .headline { font-size: 9.2pt; margin-top: 1pt; }
+  h2 { background: #5b5b5b; color: #fff; text-align: center; font-size: 9.6pt; margin: 4pt 0 0; padding: 1.2pt 0;
+       text-transform: uppercase; }
+  .edu { display: grid; grid-template-columns: 3fr 3.2fr 1fr 1fr; border: 0.6pt solid #888; border-top: none; }
+  .edu > div { padding: 1pt 4pt; border-top: 0.6pt solid #888; text-align: center; }
+  .edu .hd { font-weight: 700; background: #eee; }
+  .edu .inst, .edu > div { white-space: nowrap; overflow: hidden; }
+  .blk { display: grid; grid-template-columns: 26mm 1fr; border: 0.6pt solid #888; border-top: none; break-inside: avoid; }
+  .blk .lbl { font-weight: 700; text-align: center; padding: 2pt 3pt; border-right: 0.6pt solid #888; display: flex;
+              flex-direction: column; justify-content: center; font-size: 9pt; }
+  .blk .lbl .d { font-weight: normal; font-size: 8.3pt; }
+  .blk ul { margin: 1.5pt 0; padding: 0 4pt 0 12pt; }
+  .blk li { margin: 0.3pt 0; }
+  .plain { border: 0.6pt solid #888; border-top: none; padding: 1.5pt 4pt; }
+  .plain ul { margin: 0; padding: 0 4pt 0 12pt; }
+  .skills { margin: 0.6pt 0; }
+</style></head>
+<body>
+<header>
+  <h1>{{ education_fixed.header }}</h1>
+  <div class="contact"><a href="{{ contact.github }}">GitHub</a> | <a href="{{ contact.linkedin }}">Linkedin</a>{% if contact.portfolio %} | <a href="{{ contact.portfolio }}">Portfolio</a>{% endif %} | {{ contact.email }}{% if contact.alt_email %} | {{ contact.alt_email }}{% endif %}{% if contact.phone %} | {{ contact.phone|replace(" ", "") }}{% endif %}</div>
+  {% if headline %}<div class="headline">{{ headline }}</div>{% endif %}
+</header>
+
+<h2>Education and Scholastic Achievements</h2>
+<div class="edu">
+  <div class="hd">Program</div><div class="hd">Institute</div><div class="hd">% / CGPA</div><div class="hd">Year</div>
+  {% for r in education_fixed.rows %}
+  <div>{{ r.program }}</div><div class="inst">{{ r.institute }}</div><div>{{ r.score }}</div><div>{{ r.year }}</div>
+  {% endfor %}
+</div>
+{% if education_fixed.notes %}<div class="plain"><ul>{% for n in education_fixed.notes %}<li>{{ n }}</li>{% endfor %}</ul></div>{% endif %}
+
+{% if research %}
+<h2>{{ research_heading or "Research Project" }}</h2>
+{% for x in research %}
+<div class="blk"><div class="lbl">{{ x.title }}</div>
+  <ul>{% for b in x.bullets %}<li>{{ b.text|metrics }}</li>{% endfor %}</ul></div>
+{% endfor %}
+{% endif %}
+
+{% if experience %}
+<h2>Professional Experience</h2>
+{% for x in experience %}
+<div class="blk"><div class="lbl">{{ x.title }}<br>{{ x.org.split(" (")[0] }}<span class="d">({{ x.dates }})</span></div>
+  <ul>{% for b in x.bullets %}<li>{{ b.text|metrics }}</li>{% endfor %}</ul></div>
+{% endfor %}
+{% endif %}
+
+{% if projects %}
+<h2>Projects</h2>
+{% for p in projects %}
+<div class="blk"><div class="lbl">{{ p.name.split(" — ")[0] }}{% if p.link %}<span class="d"><a href="{{ p.link }}">(GitHub)</a></span>{% endif %}</div><ul>{% for b in p.bullets %}<li>{{ b.text|metrics }}</li>{% endfor %}</ul></div>
+{% endfor %}
+{% endif %}
+
+{% if leadership %}
+<h2>Positions of Responsibility</h2>
+{% for x in leadership %}
+<div class="blk"><div class="lbl">{{ x.title }}<span class="d">({{ x.dates }})</span></div>
+  <ul>{% for b in x.bullets %}<li>{{ b.text|metrics }}</li>{% endfor %}</ul></div>
+{% endfor %}
+{% endif %}
+
+<h2>Skills{% if coursework %} &amp; Coursework{% endif %}</h2>
+<div class="plain">
+  {% for group, items in skills.items() %}<div class="skills"><b>{{ group }}:</b> {{ items|join(", ") }}</div>{% endfor %}
+  {% if coursework %}<div class="skills"><b>Coursework:</b> {{ coursework|join(", ") }}</div>{% endif %}
+</div>
+</body></html>

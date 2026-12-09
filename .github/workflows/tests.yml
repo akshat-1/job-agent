@@ -1,0 +1,81 @@
+name: Tests (Linux, macOS, Windows · Python 3.11–3.14)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    # Private copies: only when started by hand (Actions > Tests > Run workflow): macOS minutes count 10x there.
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ['3.11', '3.12', '3.13', '3.14']
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Setup wizard - install step (venv, requirements, Chromium)
+        run: python setup_wizard.py --only install
+
+      - name: Locate the venv interpreter
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then echo "VPY=venv/Scripts/python.exe" >> "$GITHUB_ENV"
+          else echo "VPY=venv/bin/python" >> "$GITHUB_ENV"; fi
+
+      - name: Chromium system libraries (Linux)
+        if: runner.os == 'Linux'
+        run: sudo "$VPY" -m playwright install-deps chromium
+
+      - name: Compile every module
+        run: |
+          "$VPY" -m compileall -q -x '(^|[/\\])(venv|\.git)[/\\]' .
+          "$VPY" -c "import config, answers, main, assist, review_server, retailor, review, email_notifier, job_sources, job_details, tailor.pipeline, tailor.rewrite, setup_wizard; print('imports ok')"
+
+      - name: Test suite
+        run: |
+          "$VPY" -m pip install -q -r requirements-dev.txt
+          "$VPY" -m pytest -v --durations=5
+
+      - name: Wizard help and version gate
+        run: |
+          "$VPY" setup_wizard.py --help
+          "$VPY" -c "import setup_wizard as w, sys; assert sys.version_info >= w.MIN_PY"
+
+  workflows:
+    name: Workflow files are valid
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q pyyaml
+          python - <<'PY'
+          import glob, yaml
+          for f in glob.glob(".github/workflows/*.yml"):
+              doc = yaml.safe_load(open(f, encoding="utf-8"))
+              assert "jobs" in doc, f
+              print("ok", f)
+          PY

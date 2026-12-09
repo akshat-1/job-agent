@@ -1,0 +1,65 @@
+# ============================================================================
+# YOUR DETAILS — replace every value below (this is a fictional example person).
+# Used to fill application forms. Your resume facts go in resume/master.yaml.
+#
+# Phone number is NOT stored here: set it as the CANDIDATE_PHONE secret / .env value.
+# Any key can also be overridden with an environment variable CANDIDATE_<KEY>, e.g. CANDIDATE_EMAIL.
+# ============================================================================
+first_name: Jordan
+last_name: Example
+email: jordan.example@example.com
+phone_country_code: "+91"
+linkedin: https://www.linkedin.com/in/your-handle
+github: https://github.com/your-handle
+website: ""                      # portfolio URL, optional
+
+# Location / address (used for "City", "Address", "PIN/ZIP" questions)
+city: Bengaluru
+state: Karnataka
+country: India
+nationality: Indian
+address_line1: 221B Example Street
+postal_code: "560001"
+authorized_countries: [india]   # countries where you can work without visa sponsorship
+willing_to_relocate: true
+
+# Education
+college: Example Institute of Technology
+college_short: EIT
+degree: B.Tech
+major: Computer Science and Engineering
+grad_year: 2027
+grad_month: May
+cgpa: "8.5"
+cgpa_scale: "10"
+
+# Work status
+years_experience: "0"
+current_company: Example Institute of Technology (Student)
+current_title: Student
+last_internship_company: Example Corp
+last_internship_title: Software Engineering Intern
+current_ctc: "0"
+notice_period: Available to join after graduation; 0 days notice
+notice_period_days: "0"
+gender: ""                      # optional; only used when a form REQUIRES it and has no "prefer not to say"
+
+# Used ONLY for generic "cover letter" fields (never for "why us" essays). Keep it truthful.
+cover_note: |
+  Hello,
+
+  I am a final-year B.Tech student in Computer Science at Example Institute of Technology, graduating
+  in 2027. I interned as a Software Engineering Intern at Example Corp, and my projects span machine
+  learning and backend systems. I would be glad to bring these skills to your team. My resume is attached.
+
+  Thank you for your consideration,
+  Jordan Example
+
+preferences:
+  salary_min_lpa: 10        # jobs paying less (annual CTC, INR lakhs) get 0 salary points
+  salary_target_lpa: 30     # full salary points at/above this
+  stipend_min_k: 30         # internships: monthly stipend floor (INR thousands)
+  expected_ctc_min_lpa: 12  # "Expected CTC" answers are picked in this band by fit + company pay level
+  expected_ctc_max_lpa: 18
+  resume_template: classic  # classic | modern | compact | table
+  tailor_top_n: 8           # best jobs to tailor + autofill per run

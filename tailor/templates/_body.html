@@ -1,0 +1,88 @@
+<header>
+  <h1>{{ contact.name }}</h1>
+  <div class="contact">
+    {{ contact.location }}{% if contact.phone %} | {{ contact.phone }}{% endif %} | <a href="mailto:{{ contact.email }}">{{ contact.email }}</a><br>
+    <a href="{{ contact.linkedin }}">{{ contact.linkedin|short_url }}</a> | <a href="{{ contact.github }}">{{ contact.github|short_url }}</a>{% if contact.portfolio %} | <a href="{{ contact.portfolio }}">{{ contact.portfolio|short_url }}</a>{% endif %}
+  </div>
+  {% if headline %}<div class="headline">{{ headline }}</div>{% endif %}
+</header>
+
+{% if summary %}
+<section>
+  <h2>Summary</h2>
+  <p class="summary">{{ summary }}</p>
+</section>
+{% endif %}
+
+<section>
+  <h2>Education</h2>
+  {% for e in education %}
+  <div class="entry">
+    <div class="row"><span class="what"><b>{{ e.degree }}</b>, {{ e.school }}</span><span class="when">{{ e.year }}</span></div>
+    {% if e.score %}<div class="sub">{{ e.score }}</div>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+
+{% if research %}
+<section>
+  <h2>{{ research_heading or "Research Project" }}</h2>
+  {% for x in research %}
+  <div class="entry">
+    <div class="row"><span class="what"><b>{{ x.title }}</b> | {{ x.org }}</span></div>
+    <ul>{% for b in x.bullets %}<li>{{ b.text|metrics }}</li>{% endfor %}</ul>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if experience %}
+<section>
+  <h2>Experience</h2>
+  {% for x in experience %}
+  <div class="entry">
+    <div class="row"><span class="what"><b>{{ x.title }}</b>, {{ x.org }}</span><span class="when">{{ x.dates }}</span></div>
+    <ul>{% for b in x.bullets %}<li>{{ b.text|metrics }}</li>{% endfor %}</ul>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if projects %}
+<section>
+  <h2>Projects</h2>
+  {% for p in projects %}
+  <div class="entry">
+    <div class="row"><span class="what"><b>{{ p.name }}</b>{% if p.link %} | <a href="{{ p.link }}">{{ p.link|short_url }}</a>{% endif %}</span></div>
+    <ul>{% for b in p.bullets %}<li>{{ b.text|metrics }}</li>{% endfor %}</ul>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section>
+  <h2>Skills</h2>
+  {% for group, items in skills.items() %}
+  <div class="skills"><b>{{ group }}:</b> {{ items|join(", ") }}</div>
+  {% endfor %}
+  {% if coursework %}<div class="skills"><b>Relevant Coursework:</b> {{ coursework|join(", ") }}</div>{% endif %}
+</section>
+
+{% if leadership %}
+<section>
+  <h2>Leadership</h2>
+  {% for x in leadership %}
+  <div class="entry">
+    <div class="row"><span class="what"><b>{{ x.title }}</b>, {{ x.org }}</span><span class="when">{{ x.dates }}</span></div>
+    <ul>{% for b in x.bullets %}<li>{{ b.text|metrics }}</li>{% endfor %}</ul>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if achievements %}
+<section>
+  <h2>Achievements</h2>
+  <ul>{% for a in achievements %}<li>{{ a.text|metrics }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
